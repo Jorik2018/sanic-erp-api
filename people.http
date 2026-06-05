@@ -1,0 +1,70 @@
+@baseUrl = http://localhost:8000
+@personId = REEMPLAZA_CON_ID_REAL
+
+### Healthcheck
+GET {{baseUrl}}/
+Content-Type: application/json
+
+### Crear persona
+POST {{baseUrl}}/people/
+Content-Type: application/json
+
+{
+  "name": "Juan Perez",
+  "age": 30,
+  "email": "juan@example.com"
+}
+
+### Listar personas
+GET {{baseUrl}}/people/
+Content-Type: application/json
+
+### Obtener persona por ID
+GET {{baseUrl}}/people/{{personId}}
+Content-Type: application/json
+
+### Actualizar persona completa o parcial
+PUT {{baseUrl}}/people/{{personId}}
+Content-Type: application/json
+
+{
+  "name": "Juan Actualizado",
+  "age": 31,
+  "email": "juan.actualizado@example.com"
+}
+
+### Actualizar solo nombre
+PUT {{baseUrl}}/people/{{personId}}
+Content-Type: application/json
+
+{
+  "name": "Juan Solo Nombre"
+}
+
+### Eliminar persona
+DELETE {{baseUrl}}/people/{{personId}}
+Content-Type: application/json
+
+### Prueba de ID inválido
+GET {{baseUrl}}/people/123
+Content-Type: application/json
+
+### Prueba de email duplicado
+POST {{baseUrl}}/people/
+Content-Type: application/json
+
+{
+  "name": "Otro Juan",
+  "age": 28,
+  "email": "juan@example.com"
+}
+
+### Prueba de payload inválido
+POST {{baseUrl}}/people/
+Content-Type: application/json
+
+{
+  "name": "",
+  "age": -1,
+  "email": "correo-invalido"
+}
